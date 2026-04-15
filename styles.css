@@ -1,0 +1,163 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #000000;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.container {
+  background: white;
+  max-width: 500px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 30px 25px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  border: 2px solid #ffaa66;
+}
+
+h1 {
+  text-align: center;
+  color: #e67e22;
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #7f8c8d;
+  font-size: 14px;
+  margin-bottom: 25px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #f0c9a0;
+}
+
+.input-group {
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 8px;
+  color: #2c3e50;
+  font-size: 16px;
+}
+
+input {
+  width: 100%;
+  padding: 12px 15px;
+  font-size: 18px;
+  border: 2px solid #ddd;
+  border-radius: 12px;
+  transition: 0.2s;
+  font-family: monospace;
+}
+
+input:focus {
+  outline: none;
+  border-color: #e67e22;
+  background: #fff9f0;
+}
+
+.hint {
+  font-size: 12px;
+  color: #95a5a6;
+  margin-top: 5px;
+  margin-left: 5px;
+}
+
+.buttons {
+  display: flex;
+  gap: 15px;
+  margin: 25px 0;
+}
+
+button {
+  flex: 1;
+  padding: 12px;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-calc {
+  background: #e67e22;
+  color: white;
+}
+
+.btn-calc:hover {
+  background: #d35400;
+  transform: scale(0.98);
+}
+
+.btn-reset {
+  background: #bdc3c7;
+  color: #2c3e50;
+}
+
+.btn-reset:hover {
+  background: #95a5a6;
+}
+
+.result-box {
+  background: #fdf2e9;
+  border-radius: 18px;
+  padding: 20px;
+  text-align: center;
+  margin-top: 15px;
+  border-left: 6px solid #e67e22;
+}
+
+.result-label {
+  font-size: 14px;
+  color: #7f8c8d;
+  letter-spacing: 1px;
+}
+
+.heat-value {
+  font-size: 48px;
+  font-weight: bold;
+  color: #e67e22;
+  margin: 10px 0;
+}
+
+.risk {
+  font-size: 18px;
+  font-weight: bold;
+  margin: 8px 0;
+}
+
+.warning {
+  font-size: 14px;
+  color: #555;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed #e0c0a0;
+}
+
+.note {
+  margin-top: 20px;
+  font-size: 11px;
+  text-align: center;
+  color: #bdc3c7;
+}
+
+footer {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 12px;
+  color: #e67e22;
+}

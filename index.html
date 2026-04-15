@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Heat Index Checker | Student Project</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #000000;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: white;
+      max-width: 500px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 30px 25px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      border: 2px solid #ffaa66;
+    }
+
+    h1 {
+      text-align: center;
+      color: #e67e22;
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #7f8c8d;
+      font-size: 14px;
+      margin-bottom: 25px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #f0c9a0;
+    }
+
+    .input-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 8px;
+      color: #2c3e50;
+      font-size: 16px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 15px;
+      font-size: 18px;
+      border: 2px solid #ddd;
+      border-radius: 12px;
+      transition: 0.2s;
+      font-family: monospace;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #e67e22;
+      background: #fff9f0;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: #95a5a6;
+      margin-top: 5px;
+      margin-left: 5px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 15px;
+      margin: 25px 0;
+    }
+
+    button {
+      flex: 1;
+      padding: 12px;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-calc {
+      background: #e67e22;
+      color: white;
+    }
+
+    .btn-calc:hover {
+      background: #d35400;
+      transform: scale(0.98);
+    }
+
+    .btn-reset {
+      background: #bdc3c7;
+      color: #2c3e50;
+    }
+
+    .btn-reset:hover {
+      background: #95a5a6;
+    }
+
+    .result-box {
+      background: #fdf2e9;
+      border-radius: 18px;
+      padding: 20px;
+      text-align: center;
+      margin-top: 15px;
+      border-left: 6px solid #e67e22;
+    }
+
+    .result-label {
+      font-size: 14px;
+      color: #7f8c8d;
+      letter-spacing: 1px;
+    }
+
+    .heat-value {
+      font-size: 48px;
+      font-weight: bold;
+      color: #e67e22;
+      margin: 10px 0;
+    }
+
+    .risk {
+      font-size: 18px;
+      font-weight: bold;
+      margin: 8px 0;
+    }
+
+    .warning {
+      font-size: 14px;
+      color: #555;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed #e0c0a0;
+    }
+
+    .note {
+      margin-top: 20px;
+      font-size: 11px;
+      text-align: center;
+      color: #bdc3c7;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 12px;
+      color: #e67e22;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🌡️ Heat Index Checker</h1>
+    <div class="subtitle">How hot is it REALLY?</div>
+
+    <div class="input-group">
+      <label>🌡️ Temperature (°F)</label>
+      <input type="number" id="temp" value="90" step="1" placeholder="Enter temp in Fahrenheit">
+      <div class="hint">Range: 70°F - 115°F</div>
+    </div>
+
+    <div class="input-group">
+      <label>💧 Humidity (%)</label>
+      <input type="number" id="humidity" value="60" step="1" placeholder="Enter humidity %">
+      <div class="hint">Range: 0% - 100%</div>
+    </div>
+
+    <div class="buttons">
+      <button class="btn-calc" id="calculateBtn">☀️ Calculate</button>
+      <button class="btn-reset" id="resetBtn">⟳ Reset</button>
+    </div>
+
+    <div class="result-box" id="resultBox">
+      <div class="result-label">🔥 Heat Index</div>
+      <div class="heat-value" id="heatIndexDisplay">-- °F</div>
+      <div class="risk" id="riskLevel">---</div>
+      <div class="warning" id="warningMsg">Enter values and click calculate</div>
+    </div>
+
+    <div class="note">
+      ⚠️ Based on National Weather Service formula. Direct sun can add up to 15°F.
+    </div>
+    <footer>📚 Made by Simon Malimban 2026 | Heat Index Checker</footer>
+  </div>
+
+  <script>
+    
+    const tempInput = document.getElementById('temp');
+    const humidityInput = document.getElementById('humidity');
+    const calculateBtn = document.getElementById('calculateBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const heatIndexDisplay = document.getElementById('heatIndexDisplay');
+    const riskLevel = document.getElementById('riskLevel');
+    const warningMsg = document.getElementById('warningMsg');
+
+    function calculateHeatIndex(temp, humidity) {
+     
+      
+      let T = temp;
+      let RH = humidity;
+      
+      let hi = -42.379 + 
+               2.04901523 * T + 
+               10.14333127 * RH - 
+               0.22475541 * T * RH - 
+               0.00683783 * T * T - 
+               0.05481717 * RH * RH + 
+               0.00122874 * T * T * RH + 
+               0.00085282 * T * RH * RH - 
+               0.00000199 * T * T * RH * RH;
+      
+      if (RH < 13 && T >= 80 && T <= 112) {
+        let adjustment = ((13 - RH) / 4) * Math.sqrt((17 - Math.abs(T - 95)) / 17);
+        hi = hi - adjustment;
+      }
+      
+      if (RH > 85 && T >= 80 && T <= 87) {
+        let adjustment = ((RH - 85) / 10) * ((87 - T) / 5);
+        hi = hi + adjustment;
+      }
+      
+      if (T < 80) {
+        hi = T + (RH / 100) * 1.5;
+        if (hi > T + 3) hi = T + 3;
+      }
+      
+      hi = Math.round(hi * 10) / 10;
+      
+      if (hi < T && T >= 80) {
+        hi = T + (RH - 40) * 0.1;
+        if (hi < T) hi = T;
+      }
+      
+      return hi;
+    }
+    
+    function getRiskLevel(hi) {
+      if (hi < 80) {
+        return {
+          level: "🟢 Low Risk",
+          message: "Comfortable conditions. Stay hydrated if active."
+        };
+      } else if (hi >= 80 && hi <= 90) {
+        return {
+          level: "🟡 Caution",
+          message: "Fatigue possible with prolonged exposure. Drink water!"
+        };
+      } else if (hi >= 91 && hi <= 103) {
+        return {
+          level: "🟠 Extreme Caution",
+          message: "Heat cramps and exhaustion possible. Limit outdoor activity."
+        };
+      } else if (hi >= 104 && hi <= 124) {
+        return {
+          level: "🔴 DANGER",
+          message: "Heat exhaustion likely. Stay indoors and hydrate!"
+        };
+      } else {
+        return {
+          level: "⚫ EXTREME DANGER",
+          message: "LIFE-THREATENING! Avoid all outdoor activity. Seek AC immediately."
+        };
+      }
+    }
+    
+    function updateHeatIndex() {
+      let temp = parseFloat(tempInput.value);
+      let humidity = parseFloat(humidityInput.value);
+      
+      if (isNaN(temp) || isNaN(humidity)) {
+        heatIndexDisplay.textContent = '? °F';
+        riskLevel.textContent = '⚠️ Invalid Input';
+        warningMsg.textContent = 'Please enter numbers for temperature and humidity';
+        return;
+      }
+      
+      if (temp < -20 || temp > 140) {
+        heatIndexDisplay.textContent = '? °F';
+        riskLevel.textContent = '⚠️ Out of Range';
+        warningMsg.textContent = 'Temperature should be between -20°F and 140°F';
+        return;
+      }
+      
+      if (humidity < 0 || humidity > 100) {
+        heatIndexDisplay.textContent = '? °F';
+        riskLevel.textContent = '⚠️ Invalid Humidity';
+        warningMsg.textContent = 'Humidity must be between 0% and 100%';
+        return;
+      }
+      
+      let heatIndex = calculateHeatIndex(temp, humidity);
+      
+      heatIndexDisplay.textContent = heatIndex + ' °F';
+      
+      let risk = getRiskLevel(heatIndex);
+      riskLevel.textContent = risk.level;
+      warningMsg.textContent = risk.message;
+      
+      const resultBox = document.getElementById('resultBox');
+      if (heatIndex >= 104) {
+        resultBox.style.borderLeftColor = '#e74c3c';
+        resultBox.style.background = '#ffe6e6';
+      } else if (heatIndex >= 91) {
+        resultBox.style.borderLeftColor = '#f39c12';
+        resultBox.style.background = '#fff3e0';
+      } else if (heatIndex >= 80) {
+        resultBox.style.borderLeftColor = '#f1c40f';
+        resultBox.style.background = '#fffde7';
+      } else {
+        resultBox.style.borderLeftColor = '#2ecc71';
+        resultBox.style.background = '#e8f8f5';
+      }
+    }
+    
+    function resetValues() {
+      tempInput.value = '90';
+      humidityInput.value = '60';
+      updateHeatIndex();
+      
+      const resultBox = document.getElementById('resultBox');
+      resultBox.style.borderLeftColor = '#e67e22';
+      resultBox.style.background = '#fdf2e9';
+    }
+    
+    calculateBtn.addEventListener('click', updateHeatIndex);
+    resetBtn.addEventListener('click', resetValues);
+    
+    tempInput.addEventListener('keypress', function(event) {
+      if (event.key === 'Enter') {
+        updateHeatIndex();
+      }
+    });
+    
+    humidityInput.addEventListener('keypress', function(event) {
+      if (event.key === 'Enter') {
+        updateHeatIndex();
+      }
+    });
+    
+    updateHeatIndex();
+  </script>
+</body>
+</html>
